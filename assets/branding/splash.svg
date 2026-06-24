@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732" fill="none">
+  <rect width="2732" height="2732" fill="#0C0F14"/>
+  <rect x="966" y="966" width="800" height="800" rx="160" fill="#1A2030"/>
+  <path d="M1098 1198h536M1098 1366h402M1098 1534h268" stroke="#5B8DEF" stroke-width="40" stroke-linecap="round"/>
+  <circle cx="1534" cy="1534" r="36" fill="#4ADE80"/>
+  <text x="1366" y="1920" text-anchor="middle" fill="#E8ECF4" font-family="system-ui, sans-serif" font-size="72" font-weight="700">readfast</text>
+  <text x="1366" y="2010" text-anchor="middle" fill="#8B95A8" font-family="system-ui, sans-serif" font-size="36">IT prep feed</text>
+</svg>

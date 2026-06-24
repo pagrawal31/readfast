@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Readfast</string>
+    <string name="title_activity_main">Readfast</string>
+    <string name="package_name">com.readfast.app</string>
+    <string name="custom_url_scheme">com.readfast.app</string>
+</resources>

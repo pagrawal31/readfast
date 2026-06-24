@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "617036937637",
+    "project_id": "reelread-c2ea9",
+    "storage_bucket": "reelread-c2ea9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:617036937637:android:3eb64e5735fbda5782d04c",
+        "android_client_info": {
+          "package_name": "com.readfast.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA609GGbQsLMOyMGXThRfTUGqwi2cxg78o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
