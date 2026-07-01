@@ -10,6 +10,7 @@ import { topics as fallbackTopics } from '../data/topics'
 import { useFirebase } from '../context/FirebaseProvider'
 import { getFirestoreDb } from '../lib/firebase/init'
 import { topicFromFirestore } from '../lib/firebase/topics'
+import { mergeTopics } from '../lib/topicsMerge'
 import type { Topic } from '../types/topic'
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline'
@@ -49,12 +50,12 @@ export function useTopicsFeed(): TopicsFeedState {
       topicsQuery,
       { includeMetadataChanges: true },
       (snapshot) => {
-        const next = snapshot.docs
+        const remote = snapshot.docs
           .map(topicFromFirestore)
           .filter((topic): topic is Topic => topic !== null)
 
-        if (next.length > 0) {
-          setTopics(next)
+        if (remote.length > 0) {
+          setTopics(mergeTopics(remote, fallbackTopics))
         } else if (snapshot.metadata.fromCache) {
           setTopics(fallbackTopics)
         }

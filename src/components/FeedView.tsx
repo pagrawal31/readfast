@@ -12,11 +12,15 @@ interface FeedViewProps {
   topic: Topic
   bucketName?: string
   isSaved: boolean
+  isLiked: boolean
   showOnboarding: boolean
   onNext: () => void
   onPrev: () => void
   onDepthChange: (depth: DepthLevel) => void
   onToggleSave: () => void
+  onToggleLike: () => void
+  onShare: () => void
+  onFlagContent: () => void
 }
 
 export function FeedView({
@@ -27,11 +31,15 @@ export function FeedView({
   topic,
   bucketName,
   isSaved,
+  isLiked,
   showOnboarding,
   onNext,
   onPrev,
   onDepthChange,
   onToggleSave,
+  onToggleLike,
+  onShare,
+  onFlagContent,
 }: FeedViewProps) {
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -69,8 +77,12 @@ export function FeedView({
               bucketName={bucketName}
               depth={depth}
               isSaved={isSaved}
+              isLiked={isLiked}
               onDepthChange={onDepthChange}
               onToggleSave={onToggleSave}
+              onToggleLike={onToggleLike}
+              onShare={onShare}
+              onFlagContent={onFlagContent}
             />
           </motion.div>
         </AnimatePresence>

@@ -80,6 +80,8 @@ npm run android:release
 
 Store listing copy and data safety answers are in `play-store/`. Host `public/privacy.html` and use that URL in Play Console.
 
+**Release notes & version history:** see [RELEASE.md](./RELEASE.md) — update this file whenever you ship a new version.
+
 ## Keyboard shortcuts (web)
 
 | Key | Action |
@@ -99,17 +101,10 @@ Store listing copy and data safety answers are in `play-store/`. Host `public/pr
 
 ## Features
 
+See **[RELEASE.md](./RELEASE.md)** for the full feature list and how to maintain release notes.
+
 - Feed with swipe-to-deepen cards (3 depth layers)
-- Saved tab — bookmark topics, open back in feed, remove saves
-- Firebase sync with offline cache — fast loads, syncs when online
-- 21 topics across 9 interest buckets (including AI)
-- Safe-area support for notched phones
-- First-launch onboarding
-
-## Next steps
-
-- Google / Apple sign-in (link anonymous accounts)
-- Spaced repetition based on depth reached
-- Category filters & personalized feed
-- AI-generated or community content
-- Quiz mode after deep dive
+- 474 topics across 10 interest buckets (296 System Design, 100 AI, 54 DSA, 12 AI Basics, + more)
+- Saved tab, likes, search, share, optional Google sign-in
+- Firebase sync with offline cache
+- Android Capacitor app + Play Store prep

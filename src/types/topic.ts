@@ -8,6 +8,7 @@ export type TopicCategory =
   | 'Security'
   | 'Dev Tools'
   | 'AI'
+  | 'AI Basics'
 
 export type DepthLevel = 0 | 1 | 2
 
@@ -22,7 +23,7 @@ export interface ExternalLink {
 export interface TopicLayers {
   /** ~200-word feed card — shown by default */
   overview: string
-  /** Deeper explanation — first swipe right */
+  /** ~400-word deeper explanation — first swipe right; use \\n\\n between paragraphs */
   explain: string
   /** Curated external resources — second swipe right */
   links: ExternalLink[]

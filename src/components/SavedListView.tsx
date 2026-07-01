@@ -1,5 +1,6 @@
 import type { DepthLevel, Topic } from '../types/topic'
 import { DEPTH_LABELS } from '../types/topic'
+import { splitBodyParagraphs } from '../lib/formatBodyText'
 
 const CATEGORY_COLORS: Record<string, string> = {
   'System Design': '#5b8def',
@@ -11,6 +12,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   Security: '#fb923c',
   'Dev Tools': '#94a3b8',
   AI: '#c084fc',
+  'AI Basics': '#86efac',
 }
 
 interface SavedListViewProps {
@@ -99,8 +101,8 @@ function SavedTopicRow({ topic, bucketLabel, depth, onOpen, onRemove }: SavedTop
               {bucketLabel}
             </span>
             <h3 className="mt-2 font-semibold leading-snug">{topic.title}</h3>
-            <p className="mt-1.5 line-clamp-3 text-sm text-[var(--color-text-muted)]">
-              {topic.layers.overview}
+            <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-[var(--color-text-muted)]">
+              {splitBodyParagraphs(topic.layers.overview, 2)[0]}
             </p>
             {depth > 0 && (
               <p className="mt-2 text-[11px] text-[var(--color-text-muted)]">

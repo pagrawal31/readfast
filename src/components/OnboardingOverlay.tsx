@@ -45,6 +45,15 @@ export function OnboardingOverlay({ onDismiss }: OnboardingOverlayProps) {
             </span>
           </li>
           <li className="flex gap-3">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#f472b6]/20 text-[#f472b6]">
+              ♥
+            </span>
+            <span>
+              <strong className="text-[var(--color-text)]">Liked tab</strong> — review topics you
+              double-tapped; likes personalize your feed
+            </span>
+          </li>
+          <li className="flex gap-3">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-surface-raised)] text-[var(--color-text-muted)]">
               ★
             </span>

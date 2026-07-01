@@ -12,6 +12,10 @@ interface AppMenuSheetProps {
   open: boolean
   onClose: () => void
   onEditInterests: () => void
+  onOpenAccount: () => void
+  accountLabel?: string
+  accountDescription?: string
+  signedInEmail?: string | null
 }
 
 interface MenuItemProps {
@@ -41,7 +45,15 @@ function MenuItem({ icon, label, description, onClick }: MenuItemProps) {
   )
 }
 
-export function AppMenuSheet({ open, onClose, onEditInterests }: AppMenuSheetProps) {
+export function AppMenuSheet({
+  open,
+  onClose,
+  onEditInterests,
+  onOpenAccount,
+  accountLabel = 'Account',
+  accountDescription = 'Optional Google sign-in for sync & personalization',
+  signedInEmail,
+}: AppMenuSheetProps) {
   function run(action: () => void | Promise<void>) {
     onClose()
     void action()
@@ -79,6 +91,18 @@ export function AppMenuSheet({ open, onClose, onEditInterests }: AppMenuSheetPro
               <p className="text-xs text-[var(--color-text-muted)]">Settings & app actions</p>
             </div>
             <nav className="space-y-0.5 px-2 pb-2">
+              {accountLabel && (
+                <MenuItem
+                  icon={
+                    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" />
+                    </svg>
+                  }
+                  label={accountLabel}
+                  description={accountDescription}
+                  onClick={() => run(onOpenAccount)}
+                />
+              )}
               <MenuItem
                 icon={
                   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
@@ -107,8 +131,12 @@ export function AppMenuSheet({ open, onClose, onEditInterests }: AppMenuSheetPro
                   </svg>
                 }
                 label="Send feedback"
-                description="Report bugs or suggest topics"
-                onClick={() => run(openFeedback)}
+                description={
+                  signedInEmail
+                    ? 'Suggest topics — we can reply to your Google email'
+                    : 'Report bugs or suggest topics'
+                }
+                onClick={() => run(() => openFeedback({ email: signedInEmail ?? undefined }))}
               />
               <MenuItem
                 icon={

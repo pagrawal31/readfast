@@ -12,17 +12,24 @@ import {
 import { useFirebase } from '../context/FirebaseProvider'
 import { getFirestoreDb } from '../lib/firebase/init'
 import {
+  loadLikedIds,
   loadSavedIds,
+  LIKES_MIGRATED_KEY,
+  LIKES_KEY,
   MIGRATED_KEY,
+  persistLikedIds,
   persistSavedIds,
   SAVED_KEY,
 } from '../lib/storage'
-import type { DepthLevel } from '../types/topic'
+import type { DepthLevel, Topic } from '../types/topic'
 
 export function useUserData() {
   const { usingFirebase, uid, ready } = useFirebase()
   const [savedIds, setSavedIds] = useState<string[]>(() =>
     usingFirebase ? [] : loadSavedIds(),
+  )
+  const [likedIds, setLikedIds] = useState<string[]>(() =>
+    usingFirebase ? [] : loadLikedIds(),
   )
   const [maxDepths, setMaxDepths] = useState<Record<string, DepthLevel>>({})
   const [userReady, setUserReady] = useState(!usingFirebase)
@@ -58,6 +65,31 @@ export function useUserData() {
       // Migration is best-effort; Firestore listeners still work.
     })
 
+    async function migrateLocalLikes() {
+      if (localStorage.getItem(LIKES_MIGRATED_KEY)) return
+
+      const localIds = loadLikedIds()
+      if (localIds.length === 0) {
+        localStorage.setItem(LIKES_MIGRATED_KEY, '1')
+        return
+      }
+
+      const db = getFirestoreDb()
+      const batch = writeBatch(db)
+      for (const topicId of localIds) {
+        batch.set(doc(db, 'users', userId, 'likes', topicId), {
+          likedAt: serverTimestamp(),
+        })
+      }
+      await batch.commit()
+      localStorage.removeItem(LIKES_KEY)
+      localStorage.setItem(LIKES_MIGRATED_KEY, '1')
+    }
+
+    migrateLocalLikes().catch(() => {
+      // Migration is best-effort.
+    })
+
     const db = getFirestoreDb()
 
     const unsubscribeSaved = onSnapshot(
@@ -85,14 +117,26 @@ export function useUserData() {
       },
     )
 
+    const unsubscribeLikes = onSnapshot(
+      collection(db, 'users', userId, 'likes'),
+      (snapshot) => {
+        if (cancelled) return
+        setLikedIds(snapshot.docs.map((item) => item.id))
+        setUserReady(true)
+      },
+      () => setUserReady(true),
+    )
+
     return () => {
       cancelled = true
       unsubscribeSaved()
       unsubscribeProgress()
+      unsubscribeLikes()
     }
   }, [usingFirebase, ready, uid])
 
   const isSaved = useCallback((id: string) => savedIds.includes(id), [savedIds])
+  const isLiked = useCallback((id: string) => likedIds.includes(id), [likedIds])
 
   const toggleSave = useCallback(
     async (id: string) => {
@@ -116,6 +160,35 @@ export function useUserData() {
     [usingFirebase, uid, savedIds],
   )
 
+  const toggleLike = useCallback(
+    async (topic: Topic) => {
+      const id = topic.id
+      const liked = likedIds.includes(id)
+
+      if (usingFirebase && uid) {
+        const db = getFirestoreDb()
+        const ref = doc(db, 'users', uid, 'likes', id)
+        if (liked) {
+          await deleteDoc(ref)
+        } else {
+          await setDoc(ref, {
+            likedAt: serverTimestamp(),
+            bucketId: topic.bucketId,
+            tags: topic.tags,
+          })
+        }
+        return
+      }
+
+      setLikedIds((prev) => {
+        const next = liked ? prev.filter((item) => item !== id) : [...prev, id]
+        persistLikedIds(next)
+        return next
+      })
+    },
+    [usingFirebase, uid, likedIds],
+  )
+
   const removeSave = useCallback(
     async (id: string) => {
       if (usingFirebase && uid) {
@@ -126,6 +199,22 @@ export function useUserData() {
       setSavedIds((prev) => {
         const next = prev.filter((item) => item !== id)
         persistSavedIds(next)
+        return next
+      })
+    },
+    [usingFirebase, uid],
+  )
+
+  const removeLike = useCallback(
+    async (id: string) => {
+      if (usingFirebase && uid) {
+        await deleteDoc(doc(getFirestoreDb(), 'users', uid, 'likes', id))
+        return
+      }
+
+      setLikedIds((prev) => {
+        const next = prev.filter((item) => item !== id)
+        persistLikedIds(next)
         return next
       })
     },
@@ -158,10 +247,14 @@ export function useUserData() {
 
   return {
     savedIds,
+    likedIds,
     maxDepths,
     isSaved,
+    isLiked,
     toggleSave,
+    toggleLike,
     removeSave,
+    removeLike,
     recordMaxDepth,
     userReady,
   }

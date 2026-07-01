@@ -1,6 +1,6 @@
 export const APP_ID = 'com.readfast.app'
 export const APP_NAME = 'Readfast'
-export const APP_VERSION = '1.0.0'
+export const APP_VERSION = '1.1.0'
 
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${APP_ID}`
 export const PLAY_STORE_MARKET_URL = `market://details?id=${APP_ID}`

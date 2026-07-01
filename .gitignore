@@ -15,6 +15,7 @@ dist-ssr
 .env.local
 .env.*.local
 scripts/serviceAccountKey.json
+.tmp/
 
 # Android signing secrets
 *.keystore

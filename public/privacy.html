@@ -47,16 +47,18 @@
       <li>We use <strong>Firebase</strong> (Google) to sync topic content, saved bookmarks, and reading progress.</li>
       <li>We do <strong>not sell</strong> your data or use advertising SDKs.</li>
       <li>The app works <strong>offline</strong> using a local cache; changes sync when you are back online.</li>
-      <li>We do not collect your name, email, or phone number unless you choose to sign in later.</li>
+      <li>We do not collect your name or email unless you choose to sign in with Google.</li>
     </ul>
 
     <h2>Data we store</h2>
 
     <h3>On Firebase (Google Cloud)</h3>
     <ul>
-      <li><strong>Anonymous user ID</strong> — to associate your saves and progress with your device</li>
+      <li><strong>Anonymous user ID</strong> — default; associates saves and progress with your device</li>
+      <li><strong>Google account (optional)</strong> — if you sign in: name, email, and profile photo from Google</li>
       <li><strong>Saved topics</strong> — which topics you bookmarked</li>
       <li><strong>Reading progress</strong> — the deepest detail level you reached per topic</li>
+      <li><strong>Interests</strong> — which topic buckets you selected for your feed</li>
     </ul>
 
     <h3>On your device</h3>
@@ -69,7 +71,7 @@
     <p>We use <strong>Google Firebase</strong> for:</p>
     <ul>
       <li>Firestore (database)</li>
-      <li>Firebase Authentication (anonymous sign-in)</li>
+      <li>Firebase Authentication (anonymous sign-in; optional Google sign-in)</li>
     </ul>
     <p>
       Google's privacy policy applies to data processed by Firebase:

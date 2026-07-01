@@ -12,6 +12,7 @@ const CATEGORIES: TopicCategory[] = [
   'Security',
   'Dev Tools',
   'AI',
+  'AI Basics',
 ]
 
 const CATEGORY_BUCKET: Record<TopicCategory, string> = {
@@ -24,6 +25,7 @@ const CATEGORY_BUCKET: Record<TopicCategory, string> = {
   Security: 'security',
   'Dev Tools': 'dev-tools',
   AI: 'ai',
+  'AI Basics': 'ai-basics',
 }
 
 function isTopicCategory(value: string): value is TopicCategory {

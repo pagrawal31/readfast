@@ -23,5 +23,57 @@ service cloud.firestore {
     match /users/{userId}/progress/{topicId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
+
+    match /users/{userId}/likes/{topicId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/profile/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /searchQueries/{queryId} {
+      allow read: if false;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasAll(['query', 'normalizedQuery', 'count', 'zeroResultCount', 'lastResultCount', 'lastSearchedAt', 'updatedAt'])
+        && request.resource.data.query is string
+        && request.resource.data.normalizedQuery is string
+        && request.resource.data.query.size() >= 2
+        && request.resource.data.query.size() <= 120;
+      allow delete: if false;
+    }
+
+    match /searchEvents/{eventId} {
+      allow read: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['query', 'normalizedQuery', 'resultCount', 'createdAt'])
+        && request.resource.data.query is string
+        && request.resource.data.resultCount is int;
+      allow update, delete: if false;
+    }
+
+    match /contentFeedback/{feedbackId} {
+      allow read: if false;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['topicId', 'topicTitle', 'bucketId', 'category', 'depth', 'issueType', 'createdAt'])
+        && request.resource.data.topicId is string
+        && request.resource.data.topicTitle is string
+        && request.resource.data.issueType is string
+        && request.resource.data.depth is int
+        && request.resource.data.depth >= 0
+        && request.resource.data.depth <= 2
+        && (!('comment' in request.resource.data)
+          || request.resource.data.comment == null
+          || (request.resource.data.comment is string && request.resource.data.comment.size() <= 500));
+      allow update, delete: if false;
+    }
+
+    match /topicFeedbackSummary/{topicId} {
+      allow read: if false;
+      allow create, update: if request.auth != null
+        && request.resource.data.topicId == topicId
+        && request.resource.data.keys().hasAll(['topicId', 'topicTitle', 'bucketId', 'reportCount']);
+      allow delete: if false;
+    }
   }
 }
